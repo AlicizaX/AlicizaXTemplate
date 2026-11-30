@@ -291,6 +291,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2004497887649975646, guid: 8e4808bf30e54a8439a661bfa35ee982, type: 3}
+      propertyPath: _animationAdapterType
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5472542677182214335, guid: 8e4808bf30e54a8439a661bfa35ee982, type: 3}
       propertyPath: m_Name
       value: Entry
