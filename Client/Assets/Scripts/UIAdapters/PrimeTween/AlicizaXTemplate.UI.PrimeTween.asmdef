@@ -1,9 +1,0 @@
-{
-    "name": "AlicizaXTemplate.UI.PrimeTween",
-    "references": [
-        "AlicizaX.Framework.Runtime",
-        "PrimeTween.Runtime",
-        "UnityEngine.UI"
-    ],
-    "autoReferenced": false
-}
