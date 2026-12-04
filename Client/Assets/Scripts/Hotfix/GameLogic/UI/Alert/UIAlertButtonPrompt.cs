@@ -14,19 +14,18 @@ namespace GameLogic.UI
 
         protected override void RefreshGlyph()
         {
-            var action = ResolveAction();
-            string path = UXInput.Watch.CurrentInputType == InputWatch.InputType.Gamepad
-                ? Glyph.GetBindingControlPath(action, CompositePartName)
-                : null;
-            bool showGamepad = !string.IsNullOrEmpty(path);
+            InputGlyphInfo glyph = UXInput.Watch.CurrentInputType == InputWatch.InputType.Gamepad
+                ? ResolveGlyph()
+                : default;
+            bool showGamepad = glyph.ControlPath.Length > 0;
             _desktopFace.SetActive(!showGamepad);
             _gamepadIcon.gameObject.SetActive(showGamepad);
             if (!showGamepad) return;
 
-            bool hasSprite = Glyph.TryGetSprite(path, usePlaceholder: false, out var sprite);
-            _gamepadIcon.sprite = hasSprite ? sprite : _emptyKeycap;
+            bool hasSprite = glyph.Sprite != null;
+            _gamepadIcon.sprite = hasSprite ? glyph.Sprite : _emptyKeycap;
             _controlName.gameObject.SetActive(!hasSprite);
-            if (!hasSprite) _controlName.SetText(Glyph.GetDisplayName(action, CompositePartName));
+            if (!hasSprite) _controlName.SetText(glyph.DisplayName);
         }
     }
 }

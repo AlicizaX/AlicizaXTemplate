@@ -15,20 +15,20 @@ namespace GameLogic.UI
             if (_image == null)
                 return;
 
-            var action = ResolveAction();
-            string path = Glyph.GetBindingControlPath(action, CompositePartName);
-            bool hasSprite = Glyph.TryGetSprite(path, usePlaceholder: false, out var sprite);
+            InputGlyphInfo glyph = ResolveGlyph();
+            bool hasSprite = glyph.Sprite != null;
             if (_fallbackLabel != null)
             {
                 _fallbackLabel.enabled = !hasSprite;
-                if (!hasSprite) _fallbackLabel.SetText(Glyph.GetDisplayName(action, CompositePartName));
+                if (!hasSprite) _fallbackLabel.SetText(glyph.DisplayName);
             }
             else if (!hasSprite)
             {
-                Debug.LogWarning($"[UIHotkeyGlyph] No sprite for action '{action?.name ?? "<unassigned>"}', binding '{path}', profile '{CurrentProfileId}'.", this);
+                var action = ResolveAction();
+                Debug.LogWarning($"[UIHotkeyGlyph] No sprite for action '{action?.name ?? "<unassigned>"}', binding '{glyph.ControlPath}', profile '{CurrentProfileId}'.", this);
             }
 
-            _image.sprite = sprite;
+            _image.sprite = glyph.Sprite;
             _image.enabled = hasSprite;
         }
     }
