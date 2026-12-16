@@ -12,7 +12,7 @@ namespace GameLogic
 
         public static void ApplyMasterVolume(float volume)
         {
-            if (AppServices.TryGet(out IAudioService audio)) audio.Volume = volume;
+            if (AppServices.TryGet(out IAudioService audio)) audio.Master.Volume = volume;
             else AudioListener.volume = volume;
         }
 
